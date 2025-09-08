@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rxdf"
+version = "0.1.0"
+description = "Reactive DataFrames for Python - Live data analytics with pandas-like API"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "rxdf Contributors", email = "info@rxdf.io"},
+]
+keywords = ["reactive", "dataframe", "pandas", "real-time", "streaming", "analytics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "pandas>=1.3.0",
+    "numpy>=1.21.0",
+    "plotly>=5.0.0",
+    "watchdog>=2.1.0",
+    "sqlalchemy>=1.4.0",
+    "requests>=2.26.0",
+    "pytz>=2021.3",
+    "python-dateutil>=2.8.0",
+    "dash>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.2.0",
+    "pytest-asyncio>=0.18.0",
+    "black>=21.9b0",
+    "flake8>=4.0.0",
+    "mypy>=0.910",
+    "sphinx>=4.2.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+ml = [
+    "scikit-learn>=1.0.0",
+    "torch>=1.10.0",
+    "tensorflow>=2.7.0",
+]
+iot = [
+    "paho-mqtt>=1.6.0",
+    "websocket-client>=1.2.0",
+]
+performance = [
+    "polars>=0.14.0",
+    "dask[complete]>=2021.10.0",
+]
+
+[project.scripts]
+rxdf = "rxdf.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gazi-faysal-jubayer/rxdf"
+Documentation = "https://gazi-faysal-jubayer.github.io/rxdf"
+Repository = "https://github.com/gazi-faysal-jubayer/rxdf"
+Issues = "https://github.com/gazi-faysal-jubayer/rxdf/issues"
+
+[tool.setuptools]
+packages = ["rxdf"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
